@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibikunle Riliwan Adebiyi - DevOps Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        section {
+            padding: 3rem 2rem;
+        }
+
+        section:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 0.5rem;
+        }
+
+        .profile-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .skill-category h3 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .skill-category li:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .experience-title {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .experience-company {
+            color: #3b82f6;
+            font-size: 1.1rem;
+            margin-top: 0.3rem;
+        }
+
+        .experience-date {
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .experience-item ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .experience-item li {
+            margin-bottom: 0.8rem;
+            color: #4b5563;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 3px solid #10b981;
+        }
+
+        .achievement-card h3 {
+            color: #047857;
+            margin-bottom: 0.5rem;
+        }
+
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .cert-badge {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-info {
+                gap: 1rem;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-photo">
+                <img src="images/profile.jpg" alt="Ibikunle Riliwan Adebiyi">
+            </div>
+            <h1>IBIKUNLE RILIWAN ADEBIYI</h1>
+            <p class="subtitle">DevOps Engineer | Infrastructure Automation | CI/CD Specialist</p>
+            <div class="contact-info">
+                <span>📧 <a href="mailto:adebiyi05@gmail.com">adebiyi05@gmail.com</a></span>
+                <span>📱 07733671089</span>
+                <span>📍 High Wycombe, United Kingdom</span>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+            </ul>
+        </nav>
+
+        <section id="profile">
+            <h2>Professional Profile</h2>
+            <div class="profile-content">
+                <p>I'm a DevOps professional with over 13 years of hands-on experience building and optimizing technical systems across different industries. As a Microsoft Certified Trainer, I've had the opportunity to work on some exciting projects - from setting up large-scale infrastructure for international clients to automating processes that make teams more efficient. What drives me is finding smart solutions to complex problems. I'm all about making technology work better for people.</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>🔧 DevOps & Automation</h3>
+                    <ul>
+                        <li>CI/CD Pipeline Development</li>
+                        <li>Infrastructure as Code (IaC)</li>
+                        <li>Process Automation & Optimization</li>
+                        <li>Container Orchestration</li>
+                        <li>Configuration Management</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>☁️ Cloud & Infrastructure</h3>
+                    <ul>
+                        <li>Cloud Platform Management</li>
+                        <li>Server Administration (Linux/Windows)</li>
+                        <li>System Architecture Design</li>
+                        <li>Monitoring & Logging Solutions</li>
+                        <li>Disaster Recovery Planning</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>💻 Technical Tools</h3>
+                    <ul>
+                        <li>Version Control (Git)</li>
+                        <li>Scripting (Bash, Python, PowerShell)</li>
+                        <li>Database Management</li>
+                        <li>LMS Implementation & Management</li>
+                        <li>Multimedia Curriculum Design</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>🎯 Leadership & Management</h3>
+                    <ul>
+                        <li>Technical Team Leadership</li>
+                        <li>Cross-functional Collaboration</li>
+                        <li>Recruitment & Talent Acquisition</li>
+                        <li>Stakeholder Management</li>
+                        <li>Agile/DevOps Methodologies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Technical Trainer / Program Lead</div>
+                        <div class="experience-company">TEK Experts Nigeria</div>
+                    </div>
+                    <div class="experience-date">May 2019 - January 2022</div>
+                </div>
+                <ul>
+                    <li>Built automated training systems that cut onboarding time by 40% - new team members were getting up to speed way faster</li>
+                    <li>Created computer-based learning platforms with multimedia content that people actually enjoyed using</li>
+                    <li>Set up recruitment automation that pulled from databases and social media, making hiring so much more efficient</li>
+                    <li>Kept our training programs running smoothly while meeting all the quality standards and compliance requirements</li>
+                    <li>Rolled out e-learning platforms for teams spread across different locations - everyone had access to the same resources</li>
+                    <li>Wrote clear technical documentation and built processes that made knowledge sharing easier across the company</li>
+                    <li>Got the Consumer Line of Business up and running from scratch in 2018 - that was a proud moment</li>
+                    <li>Helped build out the recruitment team for our Rwanda expansion in 2021</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Training Lead (DevOps Focus)</div>
+                        <div class="experience-company">ISON BPO International</div>
+                    </div>
+                    <div class="experience-date">Nov 2015 - April 2019</div>
+                </div>
+                <ul>
+                    <li>Led process improvement projects that transformed how we worked - things just ran smoother and faster</li>
+                    <li>Got GTBank's Contact Center set up with a Learning Management System that made training rollout a breeze</li>
+                    <li>Built monitoring systems to track SLAs and customer satisfaction - we could spot issues before they became problems</li>
+                    <li>Set up documentation and knowledge sharing systems that meant people could find answers when they needed them</li>
+                    <li>Managed the technical setup for Airteltigo Ghana's call center - bringing 500+ people online was intense but rewarding</li>
+                    <li>Helped get the training infrastructure running in Bulgaria for Tek Experts</li>
+                    <li>Worked with teams across different departments to deliver training programs that actually made a difference</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Technical Recruiter</div>
+                        <div class="experience-company">MTN Nigeria</div>
+                    </div>
+                    <div class="experience-date">March 2012 - Nov 2015</div>
+                </div>
+                <ul>
+                    <li>Created automated recruiting systems using databases and online tools - saved so much time on manual searching</li>
+                    <li>Built applicant tracking systems that helped match the right people to the right roles</li>
+                    <li>Developed screening processes to make sure we were bringing in quality candidates</li>
+                    <li>Put together recruitment tools that pulled from different platforms automatically</li>
+                    <li>Had the privilege of training over 4,000 people across MTN's Lagos, Abeokuta, and Ibadan sites</li>
+                    <li>Won the Best Team Lead award at CNSSL in 2013 - that recognition meant a lot</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <h2>Key Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h3>Building from Ground Up</h3>
+                    <p>Set up the entire Consumer Line of Business infrastructure at Tek Nigeria - it was amazing to see it go from concept to fully operational system</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Going Global</h3>
+                    <p>Helped expand operations to Rwanda and Bulgaria by setting up recruitment and technical support systems - learned a ton about working across cultures</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Large-Scale Rollout</h3>
+                    <p>Deployed the entire training setup for Airteltigo Ghana and got 500+ people onboarded without any hiccups - that was a nail-biter but we pulled it off</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Making Things Run Better</h3>
+                    <p>Got GTBank's contact center running on an LMS that automated a lot of the manual training work - people could focus on actually helping customers</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Teaching at Scale</h3>
+                    <p>Trained over 4,000 people on MTN's systems across multiple cities - watching people grow their skills never gets old</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Recognition</h3>
+                    <p>Best Team Lead at CNSSL (2013) and Best Skill Developer at ISON BPO (2017) - nice to know the work was appreciated</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications & Training</h2>
+            <div class="certifications">
+                <div class="cert-badge">Microsoft Certified Trainer (MCT)</div>
+                <div class="cert-badge">Process Optimization Specialist</div>
+                <div class="cert-badge">Quality Management Systems</div>
+                <div class="cert-badge">Technical Program Management</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Ibikunle Riliwan Adebiyi. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">Available for DevOps Engineering opportunities</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Add scroll effect to navigation
+        let lastScroll = 0;
+        const nav = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 0) {
+                nav.style.boxShadow = 'none';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
